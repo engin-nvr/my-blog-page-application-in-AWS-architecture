@@ -1,4 +1,4 @@
-# from django.http.response import HttpResponse
+from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from .models import Post, Like, PostView
 from .forms import CommentForm, PostForm
@@ -40,11 +40,15 @@ def post_detail(request, slug):
     # slug = learn-drf-3c78be2186
     form = CommentForm()
     obj = get_object_or_404(Post, slug=slug)
+    if obj.status != 'p' and request.user != obj.author:
+        raise Http404
     if request.user.is_authenticated:
         PostView.objects.create(user=request.user, post=obj)
     if request.method == "POST":
+        if not request.user.is_authenticated:
+            return redirect("login")
         form = CommentForm(request.POST)
-        if form.is_valid:
+        if form.is_valid():
             comment = form.save(commit=False)
             comment.user = request.user
             comment.post = obj

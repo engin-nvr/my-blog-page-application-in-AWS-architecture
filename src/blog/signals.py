@@ -8,8 +8,7 @@ from .utils import get_random_code
 @receiver(pre_save, sender=Post)
 def pre_save_create_slug(sender, instance, **kwargs):
     if not instance.slug:
-        instance.slug = slugify(
-            instance.title + " " + get_random_code())
+        instance.slug = f"{slugify(instance.title)[:38]}-{get_random_code()}"
 
 
 # a = "henry forecter"

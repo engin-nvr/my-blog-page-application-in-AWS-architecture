@@ -1,4 +1,5 @@
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 from .forms import RegistrationForm, UserUpdateForm, ProfileUpdateForm
 
@@ -21,6 +22,7 @@ def register(request):
     return render(request, "users/register.html", context)
 
 
+@login_required()
 def profile(request):
     # obj = User.objects.get(id=id)
     u_form = UserUpdateForm(request.POST or None, instance=request.user)

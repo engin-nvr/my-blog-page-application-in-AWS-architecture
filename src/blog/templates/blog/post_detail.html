@@ -31,19 +31,22 @@
                 {{object.like_count }}
             </form>
             <hr>
-            <!-- {% if user.is_authenticated %} -->
+            {% if user.is_authenticated %}
             <h4>Leave a comment below</h4>
             <form action="" method="POST">
                 {% csrf_token %}
                 {{form|crispy}}
                 <button class="btn btn-secondary btn-sm mt-1 mb-1">SEND</button>
             </form>
+            {% else %}
+            <a href="{% url 'login' %}" class="btn btn-primary btn-block">Login to comment</a>
+            {% endif %}
             <hr>
             <h4>Comments</h4>
             {% for comment in object.comments %}
             <div>
                 <p>
-                    <small><b>Comment by {{user.username}}</b></small> - <small>{{ comment.time_stamp|timesince }} ago.
+                    <small><b>Comment by {{comment.user.username}}</b></small> - <small>{{ comment.time_stamp|timesince }} ago.
                     </small>
                 </p>
                 <p>
@@ -53,9 +56,6 @@
             </div>
             <hr>
             {% endfor %}
-            <!-- {% else %} -->
-            <!-- <a href="#" class="btn btn-primary btn-block">Login to comment</a> -->
-            <!-- {% endif %} -->
         </div>
 
     </div>
